@@ -1,0 +1,81 @@
+/* ===== 基本設定 ===== */
+:root {
+  --bg: #fbfaf7;
+  --text: #222;
+  --muted: #666;
+  --line: #ddd8cc;
+  --accent: #8a3b2e;
+  --del-bg: #f8d0cc;   /* 刪除：紅 */
+  --del-fg: #8f1d12;
+  --ins-bg: #cdeccf;   /* 新增：綠 */
+  --ins-fg: #1b5e20;
+  --mod-bg: #fde7b0;   /* 修改：黃 */
+  --mod-fg: #7a4b00;
+}
+body {
+  margin: 0;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.7;
+}
+header, section, .legend, .stats { max-width: 1100px; margin-left: auto; margin-right: auto; }
+h1 { color: var(--accent); margin: 8px 0 4px; font-size: 1.6rem; }
+h2 { font-size: 1rem; margin: 0 0 6px; color: var(--accent); }
+.note { color: var(--muted); margin: 0 0 16px; font-size: 0.9rem; }
+
+/* ===== 輸入區：兩欄，手機上變一欄 ===== */
+.inputs, .results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 700px) {
+  .inputs, .results { grid-template-columns: 1fr; }
+}
+.inputs label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--muted); }
+input[type=text], textarea, select, button {
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--text);
+}
+textarea { height: 180px; resize: vertical; }
+
+/* ===== 操作列 ===== */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  align-items: end;
+  margin-top: 12px;
+}
+.controls label { display: flex; flex-direction: column; font-size: 0.85rem; color: var(--muted); }
+.controls label.check { flex-direction: row; align-items: center; gap: 6px; color: var(--text); font-size: 0.95rem; }
+button { background: var(--accent); color: #fff; border: none; padding: 6px 20px; cursor: pointer; }
+button:hover { opacity: 0.85; }
+
+/* ===== 圖例、統計 ===== */
+.legend { font-size: 0.85rem; color: var(--muted); margin-top: 16px; }
+.legend span { margin-left: 12px; }
+.stats { font-size: 0.9rem; }
+
+/* ===== 比對結果 ===== */
+.result {
+  white-space: pre-wrap;   /* 保留換行 */
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px;
+  min-height: 80px;
+  font-size: 1.05rem;
+  line-height: 2;
+}
+.del   { background: var(--del-bg); color: var(--del-fg); text-decoration: line-through; }
+.ins   { background: var(--ins-bg); color: var(--ins-fg); }
+.mod-a { background: var(--mod-bg); color: var(--mod-fg); text-decoration: line-through; }
+.mod-b { background: var(--mod-bg); color: var(--mod-fg); }

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>兩版課文比對器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>兩版課文比對器</h1>
+    <p class="note">貼上同一篇文章的兩個版本，以「字」為單位標出刪除、新增、修改。文字只在你的瀏覽器裡比對，不會上傳或儲存。</p>
+  </header>
+
+  <!-- 輸入區：左邊舊版（或原文），右邊新版（或課本） -->
+  <section class="inputs">
+    <label>版本 A（例如：原文）
+      <input type="text" id="name-a" value="版本 A">
+      <textarea id="text-a" placeholder="貼上第一個版本"></textarea>
+    </label>
+    <label>版本 B（例如：課本）
+      <input type="text" id="name-b" value="版本 B">
+      <textarea id="text-b" placeholder="貼上第二個版本"></textarea>
+    </label>
+  </section>
+
+  <!-- 操作列 -->
+  <section class="controls">
+    <label>範例
+      <select id="example"><option value="">（選一個範例）</option></select>
+    </label>
+    <label class="check"><input type="checkbox" id="ignore-punct"> 忽略標點符號</label>
+    <button id="compare">比對</button>
+  </section>
+
+  <!-- 圖例與統計 -->
+  <p class="legend">
+    <span class="del">刪除</span> 只在 A 有
+    <span class="ins">新增</span> 只在 B 有
+    <span class="mod-a">修改</span> A 的字被換成 B 的字
+  </p>
+  <p id="stats" class="stats"></p>
+
+  <!-- 結果：左右並排 -->
+  <section class="results">
+    <div>
+      <h2 id="title-a">版本 A</h2>
+      <div id="result-a" class="result"></div>
+    </div>
+    <div>
+      <h2 id="title-b">版本 B</h2>
+      <div id="result-b" class="result"></div>
+    </div>
+  </section>
+
+  <!-- 比對用的現成函式庫（Google 的 diff-match-patch） -->
+  <script src="lib/diff_match_patch.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
