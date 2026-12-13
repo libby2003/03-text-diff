@@ -63,9 +63,39 @@ function escapeHtml(s) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+// ----- 4-1. 移動偵測 -----
+// 逐字比對只懂「刪除」和「新增」，不懂「搬位置」。
+// 所以比完之後再檢查一次：如果左邊刪掉的一段，和右邊新增的某一段
+// 文字相同（不管標點），就當作是「移動」，兩邊都標藍。
+// 太短的不算，例如單一個「的」到處都有，很容易巧合相同。
+const MOVE_MIN_CHARS = 4;
+
+function findMoves(diffs) {
+  const key = text => text.replace(PUNCTUATION, '');  // 比較時忽略標點
+  const moved = new Set();                            // 被判定為移動的片段編號
+
+  // 先把夠長的「新增」片段依內容記下來
+  const inserts = {};
+  diffs.forEach(([op, text], i) => {
+    const k = key(text);
+    if (op === 1 && [...k].length >= MOVE_MIN_CHARS) (inserts[k] = inserts[k] || []).push(i);
+  });
+
+  // 再看每個夠長的「刪除」片段，在新增裡找不找得到一樣的
+  diffs.forEach(([op, text], i) => {
+    const list = inserts[key(text)];
+    if (op === -1 && list && list.length) {
+      moved.add(i);
+      moved.add(list.shift());   // 配對過的新增片段就不再重複使用
+    }
+  });
+  return moved;
+}
+
 function buildSides(diffs) {
   let left = '', right = '';
-  const stats = { del: 0, ins: 0, mod: 0 };
+  const stats = { del: 0, ins: 0, mod: 0, move: 0 };
+  const moved = findMoves(diffs);
 
   for (let i = 0; i < diffs.length; i++) {
     const [op, text] = diffs[i];
@@ -74,7 +104,11 @@ function buildSides(diffs) {
     if (op === 0) {
       left += t;
       right += t;
-    } else if (op === -1 && diffs[i + 1] && diffs[i + 1][0] === 1 &&
+    } else if (moved.has(i)) {
+      // 移動：左邊是原來的位置，右邊是搬過去的位置
+      if (op === -1) { left += `<span class="move">${t}</span>`; stats.move++; }
+      else           { right += `<span class="move">${t}</span>`; }
+    } else if (op === -1 && diffs[i + 1] && diffs[i + 1][0] === 1 && !moved.has(i + 1) &&
                [...text].length <= MOD_MAX_CHARS && [...diffs[i + 1][1]].length <= MOD_MAX_CHARS) {
       // 修改：A 的這段被換成 B 的下一段
       left  += `<span class="mod-a">${t}</span>`;
@@ -109,7 +143,7 @@ function compare() {
   document.getElementById('result-a').innerHTML = left;
   document.getElementById('result-b').innerHTML = right;
   document.getElementById('stats').textContent =
-    `刪除 ${stats.del} 字，新增 ${stats.ins} 字，修改 ${stats.mod} 處`;
+    `刪除 ${stats.del} 字，新增 ${stats.ins} 字，修改 ${stats.mod} 處，移動 ${stats.move} 處`;
 }
 
 // ----- 6. 範例選單 -----

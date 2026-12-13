@@ -11,6 +11,8 @@
   --ins-fg: #1b5e20;
   --mod-bg: #fde7b0;   /* 修改：黃 */
   --mod-fg: #7a4b00;
+  --move-bg: #cfe0fb;  /* 移動：藍 */
+  --move-fg: #123f8c;
 }
 body {
   margin: 0;
@@ -79,3 +81,4 @@ button:hover { opacity: 0.85; }
 .ins   { background: var(--ins-bg); color: var(--ins-fg); }
 .mod-a { background: var(--mod-bg); color: var(--mod-fg); text-decoration: line-through; }
 .mod-b { background: var(--mod-bg); color: var(--mod-fg); }
+.move  { background: var(--move-bg); color: var(--move-fg); }
