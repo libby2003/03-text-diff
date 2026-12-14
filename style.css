@@ -1,81 +1,178 @@
+/* ===== 字體：霞鶩文楷（繁體楷書，開源免費），電腦沒網路時退回系統楷體 ===== */
+@import url("https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap");
+
 /* ===== 基本設定 ===== */
 :root {
-  --bg: #fbfaf7;
-  --text: #222;
-  --muted: #666;
-  --line: #ddd8cc;
-  --accent: #8a3b2e;
-  --del-bg: #f8d0cc;   /* 刪除：紅 */
-  --del-fg: #8f1d12;
-  --ins-bg: #cdeccf;   /* 新增：綠 */
-  --ins-fg: #1b5e20;
-  --mod-bg: #fde7b0;   /* 修改：黃 */
-  --mod-fg: #7a4b00;
-  --move-bg: #cfe0fb;  /* 移動：藍 */
-  --move-fg: #123f8c;
+  --paper: #f6f1e4;     /* 宣紙底色 */
+  --card: #fffdf7;      /* 卡片（紙張）顏色 */
+  --text: #2b2b26;      /* 墨色 */
+  --muted: #6f6a5c;
+  --line: #ddd3bc;
+  --accent: #2f5d46;    /* 主題色：墨綠 */
+  --accent-soft: #e3ece4;
+  --seal: #b23a2a;      /* 印章朱紅 */
+  --del-bg: #f6d2cb;   /* 刪除：朱紅（像校勘的朱筆） */
+  --del-fg: #9a2416;
+  --ins-bg: #d4e3f6;   /* 新增：藍 */
+  --ins-fg: #1d4a86;
+  --mod-bg: #fbe6ae;   /* 修改：黃 */
+  --mod-fg: #74490a;
+  --move-bg: #e6dcf3;  /* 移動：紫 */
+  --move-fg: #57357f;
 }
 body {
   margin: 0;
-  padding: 16px;
-  background: var(--bg);
+  padding: 28px 16px 48px;
   color: var(--text);
-  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-  line-height: 1.7;
+  font-family: "LXGW WenKai TC", "Kaiti TC", "BiauKai", "DFKai-SB", "PingFang TC", serif;
+  line-height: 1.8;
+  /* 宣紙：淡淡的米色加上一點點纖維感的漸層 */
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse at 15% 10%, rgba(47, 93, 70, 0.06), transparent 45%),
+    radial-gradient(ellipse at 90% 95%, rgba(47, 93, 70, 0.07), transparent 50%),
+    repeating-linear-gradient(115deg, rgba(120, 100, 60, 0.018) 0 2px, transparent 2px 7px);
+  background-attachment: fixed;
 }
-header, section, .legend, .stats { max-width: 1100px; margin-left: auto; margin-right: auto; }
-h1 { color: var(--accent); margin: 8px 0 4px; font-size: 1.6rem; }
-h2 { font-size: 1rem; margin: 0 0 6px; color: var(--accent); }
-.note { color: var(--muted); margin: 0 0 16px; font-size: 0.9rem; }
+
+/* 背景浮水印：一個很淡的大「校」字，固定在右下角 */
+body::before {
+  content: "校";
+  position: fixed;
+  right: -2vw;
+  bottom: -6vw;
+  font-size: 38vw;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.045;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ===== 版面：所有內容放進中間一張「紙」，視線集中 ===== */
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 6px 28px rgba(60, 50, 30, 0.08);
+  padding: 32px 40px 36px;
+}
+@media (max-width: 700px) {
+  .page { padding: 20px 16px; }
+  header h1 { font-size: 1.6rem; letter-spacing: 0.1em; gap: 8px; }
+}
+
+/* ===== 標題 ===== */
+header { text-align: center; margin-bottom: 24px; }
+h1 {
+  color: var(--accent);
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+/* 標題旁的朱紅小印章 */
+.seal {
+  display: inline-block;
+  font-size: 0.9rem;
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: var(--seal);
+  border: 2px solid var(--seal);
+  border-radius: 4px;
+  padding: 3px 4px;
+  writing-mode: vertical-rl;
+  transform: rotate(4deg);
+  opacity: 0.85;
+}
+.note { color: var(--muted); margin: 10px auto 0; font-size: 0.95rem; max-width: 640px; }
+/* 標題下的一筆墨線 */
+header::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 3px;
+  margin: 18px auto 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.6;
+}
+h2 { font-size: 1.1rem; margin: 0 0 6px; color: var(--accent); font-weight: 700; }
 
 /* ===== 輸入區：兩欄，手機上變一欄 ===== */
 .inputs, .results {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 20px;
 }
 @media (max-width: 700px) {
   .inputs, .results { grid-template-columns: 1fr; }
 }
-.inputs label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--muted); }
+.inputs label { display: flex; flex-direction: column; gap: 6px; font-size: 0.95rem; color: var(--muted); }
 input[type=text], textarea, select, button {
   font: inherit;
-  font-size: 0.95rem;
-  padding: 6px 8px;
+  font-size: 1rem;
+  padding: 6px 10px;
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 6px;
   background: #fff;
   color: var(--text);
 }
-textarea { height: 180px; resize: vertical; }
+input[type=text]:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+textarea { height: 180px; resize: vertical; line-height: 1.8; }
 
 /* ===== 操作列 ===== */
 .controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 20px;
+  gap: 12px 24px;
   align-items: end;
-  margin-top: 12px;
+  justify-content: center;
+  margin-top: 20px;
+  padding: 14px 0;
+  border-top: 1px dashed var(--line);
+  border-bottom: 1px dashed var(--line);
 }
-.controls label { display: flex; flex-direction: column; font-size: 0.85rem; color: var(--muted); }
-.controls label.check { flex-direction: row; align-items: center; gap: 6px; color: var(--text); font-size: 0.95rem; }
-button { background: var(--accent); color: #fff; border: none; padding: 6px 20px; cursor: pointer; }
-button:hover { opacity: 0.85; }
+.controls label { display: flex; flex-direction: column; font-size: 0.9rem; color: var(--muted); }
+.controls label.check { flex-direction: row; align-items: center; gap: 6px; color: var(--text); font-size: 1rem; }
+input[type=checkbox] { accent-color: var(--accent); }
+button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 8px 32px;
+  font-size: 1.1rem;
+  letter-spacing: 0.3em;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(47, 93, 70, 0.25);
+}
+button:hover { background: #24493a; }
 
 /* ===== 圖例、統計 ===== */
-.legend { font-size: 0.85rem; color: var(--muted); margin-top: 16px; }
-.legend span { margin-left: 12px; }
-.stats { font-size: 0.9rem; }
+.legend { font-size: 0.95rem; color: var(--muted); margin: 18px 0 4px; text-align: center; }
+.legend span { margin-left: 14px; padding: 0 4px; border-radius: 3px; }
+.stats { font-size: 1rem; text-align: center; color: var(--accent); font-weight: 700; min-height: 1.8em; margin: 0 0 14px; }
 
 /* ===== 比對結果 ===== */
 .result {
   white-space: pre-wrap;   /* 保留換行 */
-  background: #fff;
+  background: #fffefa;
   border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
   border-radius: 6px;
-  padding: 12px;
+  padding: 16px 18px;
   min-height: 80px;
-  font-size: 1.05rem;
-  line-height: 2;
+  font-size: 1.15rem;
+  line-height: 2.1;
 }
 .del   { background: var(--del-bg); color: var(--del-fg); text-decoration: line-through; }
 .ins   { background: var(--ins-bg); color: var(--ins-fg); }

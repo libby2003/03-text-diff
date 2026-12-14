@@ -7,8 +7,9 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<main class="page">
   <header>
-    <h1>兩版課文比對器</h1>
+    <h1>兩版課文比對器<span class="seal">校勘</span></h1>
     <p class="note">貼上同一篇文章的兩個版本，以「字」為單位標出刪除、新增、修改。文字只在你的瀏覽器裡比對，不會上傳或儲存。</p>
   </header>
 
@@ -53,6 +54,7 @@
       <div id="result-b" class="result"></div>
     </div>
   </section>
+</main>
 
   <!-- 比對用的現成函式庫（Google 的 diff-match-patch） -->
   <script src="lib/diff_match_patch.js"></script>
